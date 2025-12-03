@@ -1,0 +1,191 @@
+/* Global reset / base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* Theme containers */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app.light {
+  background: #f2f2f7;
+  color: #111827;
+}
+
+.app.dark {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* better contrast for dark mode */
+.app.dark .app-container {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+}
+
+/* Theme toggle button */
+.theme-toggle-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  background: #111827;
+  color: #f9fafb;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+}
+
+.app.dark .theme-toggle-btn {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Todo form */
+.todo-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.app.dark .todo-form input {
+  background: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+.todo-form input:focus {
+  border-color: #6366f1;
+}
+
+.todo-form button {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.6rem;
+  border: none;
+  background: #6366f1;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.todo-form button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Empty message */
+.empty-message {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  margin-bottom: 0.35rem;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.app.dark .todo-item {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.delete-btn {
+  margin-left: 0.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+}
+
+/* Clear all */
+.clear-all-btn {
+  margin-top: 0.8rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  background: #ef4444;
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.clear-all-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
